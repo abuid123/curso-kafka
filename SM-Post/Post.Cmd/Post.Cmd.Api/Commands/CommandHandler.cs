@@ -20,33 +20,51 @@ public class CommandHandler : ICommandHandler
     await _eventSourcingHandler.SaveAsync(aggregate);
   }
 
-  public Task HandleAsync(EditMessageCommand command)
+  public async Task HandleAsync(EditMessageCommand command)
   {
-    throw new NotImplementedException();
+    var aggregate = await _eventSourcingHandler.GetByIdAsync(command.Id);
+    aggregate.EditMessage(command.Message);
+
+    await _eventSourcingHandler.SaveAsync(aggregate);
   }
 
-  public Task HandleAsync(LikePostCommand command)
+  public async Task HandleAsync(LikePostCommand command)
   {
-    throw new NotImplementedException();
+    var aggregate = await _eventSourcingHandler.GetByIdAsync(command.Id);
+    aggregate.LikePost();
+
+    await _eventSourcingHandler.SaveAsync(aggregate);
   }
 
-  public Task HandleAsync(DeletePostCommand command)
+  public async Task HandleAsync(DeletePostCommand command)
   {
-    throw new NotImplementedException();
+    var aggregate = await _eventSourcingHandler.GetByIdAsync(command.Id);
+    aggregate.DeletePost(command.Username);
+
+    await _eventSourcingHandler.SaveAsync(aggregate);
   }
 
-  public Task HandleAsync(RemoveCommentCommand command)
+  public async Task HandleAsync(RemoveCommentCommand command)
   {
-    throw new NotImplementedException();
+    var aggregate = await _eventSourcingHandler.GetByIdAsync(command.Id);
+    aggregate.RemoveComment(command.CommentId, command.Username);
+
+    await _eventSourcingHandler.SaveAsync(aggregate);
   }
 
-  public Task HandleAsync(EditCommentCommand command)
+  public async Task HandleAsync(EditCommentCommand command)
   {
-    throw new NotImplementedException();
+    var aggregate = await _eventSourcingHandler.GetByIdAsync(command.Id);
+    aggregate.EditComment(command.CommentId, command.Comment, command.Username);
+
+    await _eventSourcingHandler.SaveAsync(aggregate);
   }
 
-  public Task HandleAsync(AddCommentCommand command)
+  public async Task HandleAsync(AddCommentCommand command)
   {
-    throw new NotImplementedException();
+    var aggregate = await _eventSourcingHandler.GetByIdAsync(command.Id);
+    aggregate.AddComment(command.Comment, command.Username);
+
+    await _eventSourcingHandler.SaveAsync(aggregate);
   }
 }
