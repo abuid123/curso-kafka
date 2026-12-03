@@ -7,7 +7,7 @@
       "type": "process",
       "args": [
         "build",
-        "../AppData/Roaming/Code/User/workspaceStorage/87f707888f0b728cae5f82fa9057a3f1/ms-dotnettools.csdevkit/CursoKafka.sln",
+        "${workspaceFolder}/SM-Post/SM-Post.slnx",
         "/property:GenerateFullPaths=true",
         "/consoleloggerparameters:NoSummary;ForceNoAlign"
       ],
@@ -19,7 +19,7 @@
       "type": "process",
       "args": [
         "publish",
-        "../AppData/Roaming/Code/User/workspaceStorage/87f707888f0b728cae5f82fa9057a3f1/ms-dotnettools.csdevkit/CursoKafka.sln",
+        "${workspaceFolder}/SM-Post/SM-Post.slnx",
         "/property:GenerateFullPaths=true",
         "/consoleloggerparameters:NoSummary;ForceNoAlign"
       ],
