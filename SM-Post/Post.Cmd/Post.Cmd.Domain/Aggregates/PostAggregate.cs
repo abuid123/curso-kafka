@@ -146,14 +146,14 @@ public class PostAggregate : AggregateRoot
       throw new InvalidOperationException("You are not allowed to remove a comment that was made by another user");
     }
 
-    RaiseEvent(new CommentRemoveEvent
+    RaiseEvent(new CommentRemovedEvent
     {
       Id = _id,
       CommentId = commentId,      
     });
   }
 
-  public void Apply(CommentRemoveEvent @event)
+  public void Apply(CommentRemovedEvent @event)
   {
     _id = @event.Id;
     _comments.Remove(@event.CommentId);
